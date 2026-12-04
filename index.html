@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Planner - Plan Your Perfect Trip</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Simple Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">Travel Planner</h1>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="container">
+    <!-- Hero / Page Heading -->
+    <header class="hero">
+      <h2>Plan Your Perfect Trip</h2>
+      <p>Enter your trip details below to create a simple day-wise itinerary and track your budget.</p>
+    </header>
+
+    <!-- MODULE 1: Trip Details Form -->
+    <section class="card form-section">
+      <h3>Trip Details</h3>
+      <form id="trip-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="destination">Destination Name</label>
+            <input type="text" id="destination" placeholder="e.g., Manali, Goa, Jaipur" required />
+          </div>
+
+          <div class="form-group">
+            <label for="start-date">Start Date</label>
+            <input type="date" id="start-date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="end-date">End Date</label>
+            <input type="date" id="end-date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="total-budget">Total Planned Budget (₹)</label>
+            <input type="number" id="total-budget" placeholder="e.g., 15000" min="1" step="any" required />
+          </div>
+        </div>
+
+        <!-- Simple error message display -->
+        <p id="form-error" class="error-message" aria-live="polite"></p>
+
+        <button type="submit" id="generate-btn" class="btn btn-primary">Generate Itinerary</button>
+      </form>
+    </section>
+
+    <!-- MODULE 4: Trip Overview & Budget Summary (hidden until form is submitted) -->
+    <section id="overview-section" class="card overview-section hidden">
+      <h3>Trip Overview</h3>
+      <div class="overview-grid">
+        <div class="overview-item">
+          <span class="label">Destination</span>
+          <span id="overview-destination" class="value">-</span>
+        </div>
+        <div class="overview-item">
+          <span class="label">Dates</span>
+          <span id="overview-dates" class="value">-</span>
+        </div>
+        <div class="overview-item">
+          <span class="label">Total Days</span>
+          <span id="overview-days" class="value">0</span>
+        </div>
+        <div class="overview-item">
+          <span class="label">Planned Budget</span>
+          <span id="overview-budget" class="value">₹0</span>
+        </div>
+        <div class="overview-item">
+          <span class="label">Estimated Expenses</span>
+          <span id="overview-expenses" class="value">₹0</span>
+        </div>
+        <div class="overview-item">
+          <span class="label">Remaining Budget</span>
+          <span id="overview-remaining" class="value">₹0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2 & 3: Day-wise Itinerary Cards -->
+    <section id="itinerary-section" class="itinerary-section hidden">
+      <h3>Day-wise Itinerary</h3>
+      <div id="days-container" class="days-container">
+        <!-- Day cards will be added here by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
